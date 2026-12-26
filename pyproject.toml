@@ -1,0 +1,91 @@
+# Modified for the GPL-3.0-only source distribution. See NOTICE.
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuroconsensus"
+version = "1.1.3"
+description = "Uncertainty-aware, multi-rater SEEG research platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = {text = "GPL-3.0-only"}
+dependencies = [
+  "numpy>=2.0,<3",
+  "scipy>=1.13,<2",
+  "pandas>=2.2,<3",
+  "scikit-learn>=1.5,<2",
+  "mne>=1.8,<2",
+  "mne-bids>=0.16,<1",
+  "pybids>=0.18,<1",
+  "pydantic>=2.9,<3",
+  "pydantic-settings>=2.6,<3",
+  "typer>=0.15,<1",
+  "rich>=13.9,<15",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "sqlalchemy>=2.0,<3",
+  "alembic>=1.14,<2",
+  "psycopg[binary]>=3.2,<4",
+  "celery>=5.4,<6",
+  "redis>=5.2,<7",
+  "boto3>=1.35,<2",
+  "PyJWT[crypto]>=2.10,<3",
+  "httpx[socks]>=0.28,<1",
+  "python-multipart>=0.0.20,<1",
+  "PyYAML>=6.0,<7",
+  "structlog>=24.4,<26",
+  "prometheus-client>=0.21,<1",
+  "opentelemetry-api>=1.29,<2",
+  "opentelemetry-sdk>=1.29,<2",
+  "opentelemetry-instrumentation-fastapi>=0.50b0,<1",
+]
+
+[project.optional-dependencies]
+ml = ["xgboost>=2.1,<4"]
+dev = [
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "pytest-asyncio>=0.25,<2",
+  "ruff>=0.9,<1",
+  "mypy>=1.14,<2",
+  "types-redis>=4.6,<5",
+  "pip-audit>=2.9,<4",
+  "cyclonedx-bom>=7.1,<9",
+]
+
+[project.scripts]
+neuroconsensus = "neuroconsensus.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["neuroconsensus", "backend", "worker"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "backend/tests", "worker/tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "scientific: scientific numerical validation",
+  "integration: integration test",
+  "unit: fast deterministic unit tests",
+  "realdata_smoke: metadata/small-file real-data contract checks; does not establish real-data validation",
+  "realdata_full: full acquired-cohort processing tests requiring real source data",
+  "external_validation: frozen source-to-target validation tests requiring real source data",
+  "performance: performance/resource-envelope tests",
+  "deployment: infrastructure/deployment acceptance tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+exclude = ["frontend", "backend/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+check_untyped_defs = true
+no_implicit_optional = true
+exclude = ["backend/migrations"]

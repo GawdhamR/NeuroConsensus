@@ -1,0 +1,9 @@
+configurations:
+  - {name: car, reference: car}
+  - {name: baseline-short, baseline_start_s: -30, baseline_end_s: -5}
+  - {name: onset-2s, onset_end_s: 2}
+  - {name: spread-5s, spread_start_s: 1, spread_end_s: 5}
+  - {name: no-low-frequency, min_feature_hz: 8}
+  - {name: no-high-gamma, enable_high_gamma: false}
+  - {name: artifact-6mad, artifact_rms_mad: 6}
+  - {name: robust-normalization, normalization: median_mad}

@@ -1,0 +1,315 @@
+# Modified for the GPL-3.0-only source distribution. See NOTICE.
+registry_version: 2
+importer_schema_version: r1.1
+datasets:
+  pennsieve-530:
+    canonical_name: Multi-Expert Seizure Annotation
+    provider: pennsieve
+    provider_dataset_id: '530'
+    canonical_url: https://discover.pennsieve.io/datasets/530/version/1
+    doi: 10.26275/N1SW-DYMC
+    pinned_version: '1'
+    license: CC-BY-NC-SA-4.0
+    intended_role: PRIMARY_MULTI_RATER_CONFIRMATORY_COHORT
+    modality: SEEG
+    expected_bids: true
+    expected_annotations: individual expert UEO, onset-channel, and early-spread decisions;
+      verify after acquisition
+    expected_coordinates: electrode localization expected; coordinate space must be
+      independently audited
+    source_publication: Multi-expert consensus annotations of spontaneous and stimulation-induced
+      seizures in stereotactic EEG
+    access_method: Pennsieve Discover versioned ZIP/API or requester-pays S3 when
+      configured
+    redistribution_allowed: true
+    commercial_use_allowed: false
+    requires_account: false
+    requires_dua: false
+    verified_at: 2026-07-26
+    completion_status: IMPLEMENTED_UNTESTED
+    compatibility_class: EXACT_MULTI_RATER_ONSET_COMPATIBLE
+    observed_latest_version: '2'
+    source_drift_note: Pennsieve Discover now exposes Version 2 (updated 2026-07-24).
+      The R1 confirmatory protocol remains pinned to Version 1 / DOI 10.26275/N1SW-DYMC;
+      Version 2 must not silently replace it.
+    protocol_pin_reason: Binding R1 specification freezes the confirmatory target
+      to Version 1.
+    primary_task_compatibility: EXACT_MULTI_RATER_ONSET
+    supported_model_profiles:
+    - NC-ONSET-530-FULL
+    - NC-ONSET-CROSSCOHORT-CORE
+    - NC-SPREAD-530
+    overlap_risk: REFERENCE_COHORT
+    requires_overlap_resolution: false
+    source_notes:
+    - 'Frozen R1 confirmatory source: Version 1, 516 files, 9.32 GB, DOI 10.26275/N1SW-DYMC,
+      83 seizures, 32 patients.'
+    - 'Live upstream source drift reverified 2026-07-26: Version 2, 487 files, 8.54
+      GB, DOI 10.26275/TVNK-WGIW.'
+    - Pennsieve previous-version access may require Discover rehydration before a
+      v1 S3 location is available.
+    verification_sources:
+    - https://discover.pennsieve.io/datasets/530
+  pennsieve-530-v2-shadow:
+    canonical_name: Multi-Expert Seizure Annotation — Version 2 shadow
+    provider: pennsieve
+    provider_dataset_id: '530'
+    canonical_url: https://discover.pennsieve.io/datasets/530/version/2
+    doi: 10.26275/TVNK-WGIW
+    pinned_version: '2'
+    license: CC-BY-NC-SA-4.0
+    intended_role: NONCONFIRMATORY_UPSTREAM_SHADOW
+    modality: SEEG
+    expected_bids: true
+    expected_annotations: individual expert UEO, onset-channel, and early-spread decisions;
+      verify after acquisition
+    expected_coordinates: electrode localization expected; coordinate space must be
+      independently audited
+    source_publication: Multi-expert consensus annotations of spontaneous and stimulation-induced
+      seizures in stereotactic EEG
+    access_method: Pennsieve Discover current versioned ZIP/API
+    redistribution_allowed: true
+    commercial_use_allowed: false
+    requires_account: false
+    requires_dua: false
+    verified_at: 2026-07-26
+    completion_status: IMPLEMENTED_UNTESTED
+    compatibility_class: EXACT_MULTI_RATER_ONSET_COMPATIBLE
+    observed_latest_version: '2'
+    source_drift_note: null
+    protocol_pin_reason: Shadow-only engineering/scientific comparison. This version
+      is explicitly prohibited from satisfying the frozen R1 Version-1 confirmatory
+      gate.
+    primary_task_compatibility: SHADOW_ONLY_NOT_CONFIRMATORY
+    supported_model_profiles:
+    - NC-ONSET-530-FULL
+    - NC-ONSET-CROSSCOHORT-CORE
+    - NC-SPREAD-530
+    overlap_risk: SAME_DATASET_NEWER_RELEASE
+    requires_overlap_resolution: false
+    source_notes:
+    - 'Observed live release reverified on 2026-07-26: Version 2, updated 2026-07-24,
+      487 files, 8.54 GB, DOI 10.26275/TVNK-WGIW.'
+    - This entry exists only to exercise acquisition/audit/preflight/model machinery
+      against the currently materialized upstream release when Version 1 is awaiting
+      rehydration.
+    - REAL-DATA VALIDATED remains impossible until the frozen pennsieve-530 Version
+      1 source-validation and confirmatory study pass.
+    verification_sources:
+    - https://discover.pennsieve.io/datasets/530/version/2
+  openneuro-ds004100:
+    canonical_name: HUP iEEG Epilepsy Dataset
+    provider: openneuro
+    provider_dataset_id: ds004100
+    canonical_url: https://openneuro.org/datasets/ds004100/versions/1.1.3
+    doi: 10.18112/openneuro.ds004100.v1.1.3
+    pinned_version: 1.1.3
+    license: CC0
+    intended_role: PRIMARY_EXTERNAL_SOZ_GENERALIZATION_COHORT
+    modality: iEEG (ECoG/SEEG; ictal and interictal)
+    expected_bids: true
+    expected_annotations: clinically determined SOZ labels; not independent multi-rater
+      votes
+    expected_coordinates: electrode localizations reported; verify coordinate space
+      from acquired BIDS metadata
+    source_publication: Bernabei et al., Brain 2022
+    access_method: OpenNeuro exact snapshot Git tag plus annex retrieval
+    redistribution_allowed: true
+    commercial_use_allowed: true
+    requires_account: true
+    requires_dua: false
+    verified_at: '2026-07-26'
+    completion_status: IMPLEMENTED_UNTESTED
+    compatibility_class: APPROXIMATE_SOZ_COMPATIBLE
+    observed_latest_version: 1.1.3
+    source_drift_note: null
+    protocol_pin_reason: R1-selected exact OpenNeuro snapshot.
+    primary_task_compatibility: ICTAL_SOZ_APPROXIMATE_AND_INTERICTAL_SOZ
+    supported_model_profiles:
+    - NC-ONSET-CROSSCOHORT-CORE
+    - NC-INTERICTAL-SOZ
+    overlap_risk: HIGH_INSTITUTIONAL_OVERLAP_RISK_WITH_PENNSIEVE_530
+    requires_overlap_resolution: true
+    source_notes:
+    - Public browser downloads are anonymous, but the current OpenNeuro CLI/git exact-snapshot
+      workflow requires an API key; R1 reads it only from OPENNEURO_API_KEY/secret
+      injection.
+    - HUP source cohort shares an institution with 19 patients reported in Pennsieve
+      530; patient/recording overlap must be resolved before any independent external-validation
+      claim.
+    - Consensus SOZ labels are not interchangeable with independent expert vote distributions.
+    - '2026-07-26 web metadata cross-check: EEGDash reports 57 subjects, 319 recordings,
+      13.2 GB, 25.7 h, and exact v1.1.3; raw acquisition still required.'
+    verification_sources:
+    - https://openneuro.org/datasets/ds004100/versions/1.1.3
+    nemar_accession: on004100
+    nemar_version: v1.0.0
+    nemar_doi: 10.82901/nemar.on004100
+    nemar_source_openneuro_version: 1.1.3
+    nemar_archive_url: https://data.nemar.org/on004100/v1.0.0.zip
+  openneuro-ds003029:
+    canonical_name: Epilepsy-iEEG-Multicenter-Dataset
+    provider: openneuro
+    provider_dataset_id: ds003029
+    canonical_url: https://openneuro.org/datasets/ds003029/versions/1.0.7
+    doi: 10.18112/openneuro.ds003029.v1.0.7
+    pinned_version: 1.0.7
+    license: CC0
+    intended_role: MULTICENTER_EXTERNAL_GENERALIZATION_COHORT
+    modality: iEEG (ECoG/SEEG; ictal)
+    expected_bids: true
+    expected_annotations: clinical SOZ/resection metadata with center-specific completeness;
+      verify before analysis
+    expected_coordinates: variable by center; audit before spatial analysis
+    source_publication: Li et al. multicenter fragility study
+    access_method: OpenNeuro exact snapshot Git tag plus annex retrieval
+    redistribution_allowed: true
+    commercial_use_allowed: true
+    requires_account: true
+    requires_dua: false
+    verified_at: '2026-07-26'
+    completion_status: IMPLEMENTED_UNTESTED
+    compatibility_class: APPROXIMATE_SOZ_COMPATIBLE
+    observed_latest_version: 1.0.7
+    source_drift_note: null
+    protocol_pin_reason: R1-selected exact OpenNeuro snapshot; 1.0.7 is currently
+      exposed by OpenNeuro.
+    primary_task_compatibility: ICTAL_SOZ_APPROXIMATE
+    supported_model_profiles:
+    - NC-ONSET-CROSSCOHORT-CORE
+    overlap_risk: LOWER_REPORTED_CENTER_OVERLAP_RISK_BUT_REQUIRES_EMPIRICAL_CHECK
+    requires_overlap_resolution: true
+    source_notes:
+    - Public browser downloads are anonymous, but the current OpenNeuro CLI/git exact-snapshot
+      workflow requires an API key; R1 reads it only from OPENNEURO_API_KEY/secret
+      injection.
+    - Older catalogs and mirrors may reference v1.0.5; R1 pins the currently exposed
+      OpenNeuro v1.0.7 and records the exact Git snapshot/commit at acquisition.
+    - Center-specific analyses remain mandatory before pooled interpretation.
+    - '2026-07-26 discrepancy cross-check: recent publications explicitly use OpenNeuro
+      v1.0.7, while EEGDash/NEMAR catalog metadata remains on v1.0.5; v1.0.5 is not
+      an R1 substitute.'
+    verification_sources:
+    - https://openneuro.org/datasets/ds003029/versions/1.0.7
+    nemar_accession: on003029
+    nemar_version: v1.0.0
+    nemar_doi: 10.82901/nemar.on003029
+    nemar_source_openneuro_version: 1.0.5
+    nemar_archive_url: https://data.nemar.org/on003029/v1.0.0.zip
+  openneuro-ds003876:
+    canonical_name: Epilepsy-iEEG-Interictal-Multicenter-Dataset
+    provider: openneuro
+    provider_dataset_id: ds003876
+    canonical_url: https://openneuro.org/datasets/ds003876/versions/1.0.2
+    doi: 10.18112/openneuro.ds003876.v1.0.2
+    pinned_version: 1.0.2
+    license: CC0
+    intended_role: SECOND_INDEPENDENT_EXTERNAL_VALIDATION_COHORT
+    modality: interictal iEEG
+    expected_bids: true
+    expected_annotations: clinical SOZ labels; no ictal UEO is assumed and UEO-dependent
+      onset transfer is prohibited unless acquired metadata proves otherwise
+    expected_coordinates: variable; verify acquired metadata
+    source_publication: Gunnarsdottir et al.
+    access_method: OpenNeuro exact snapshot Git tag plus annex retrieval
+    redistribution_allowed: true
+    commercial_use_allowed: true
+    requires_account: true
+    requires_dua: false
+    verified_at: '2026-07-26'
+    completion_status: IMPLEMENTED_UNTESTED
+    compatibility_class: RANKING_ONLY
+    observed_latest_version: 1.0.2
+    source_drift_note: null
+    protocol_pin_reason: R1-selected exact OpenNeuro snapshot.
+    primary_task_compatibility: INTERICTAL_SOZ_ONLY
+    supported_model_profiles:
+    - NC-INTERICTAL-SOZ
+    overlap_risk: KNOWN_OVERLAP_WITH_DS003029_PLUS_EMPIRICAL_CHECK_FOR_OTHER_COHORTS
+    requires_overlap_resolution: true
+    source_notes:
+    - Public browser downloads are anonymous, but the current OpenNeuro CLI/git exact-snapshot
+      workflow requires an API key; R1 reads it only from OPENNEURO_API_KEY/secret
+      injection.
+    - Cross-cohort subject mapping omitted from this source distribution. Verify locally.
+    - The primary UEO-dependent NC-ONSET-530-FULL model must abstain with MISSING_UEO/MODEL_SCHEMA_MISMATCH
+      on this interictal cohort.
+    - A separately trained interictal SOZ model may be evaluated here when its source
+      cohort and feature schema are compatible.
+    - '2026-07-26 web metadata cross-check: EEGDash reports v1.0.2, 39 subjects, 54
+      recordings, 5.1 GB, 5.8 h, and interictal-only task variants.'
+    verification_sources:
+    - https://openneuro.org/datasets/ds003876/versions/1.0.2
+  pennsieve-492:
+    canonical_name: Vanderbilt BIEN Lab SOZ Resting State SEEG Classification
+    provider: pennsieve
+    provider_dataset_id: '492'
+    canonical_url: https://discover.pennsieve.io/datasets/492/version/1
+    doi: 10.26275/WTAZ-DBST
+    pinned_version: '1'
+    license: CC-BY-NC-SA-4.0
+    intended_role: SUPPLEMENTAL_INTERICTAL_DOMAIN_ROBUSTNESS_RESOURCE
+    modality: resting-state SEEG / published analysis resource
+    expected_bids: null
+    expected_annotations: source description emphasizes a de-identified codebase;
+      asset-level classification must determine whether raw signals are actually present
+    expected_coordinates: unresolved until asset audit
+    source_publication: Sundrani et al., Epilepsia 2025
+    access_method: Pennsieve Discover metadata/assets audit before selective or full
+      transfer
+    redistribution_allowed: true
+    commercial_use_allowed: false
+    requires_account: false
+    requires_dua: false
+    verified_at: 2026-07-25
+    completion_status: IMPLEMENTED_UNTESTED
+    compatibility_class: NOT_COMPATIBLE
+    observed_latest_version: '1'
+    source_drift_note: null
+    protocol_pin_reason: R1-selected published version.
+    primary_task_compatibility: RESOURCE_CLASSIFICATION_REQUIRED
+    supported_model_profiles: []
+    overlap_risk: NOT_APPLICABLE_UNTIL_CLASSIFIED
+    requires_overlap_resolution: false
+    source_notes:
+    - Do not download 11.84 GB merely to classify the resource; first inspect the
+      public metadata and release-asset manifest.
+    - Never combine published derivatives with raw NeuroConsensus features as if they
+      came from the same pipeline.
+    verification_sources:
+    - https://discover.pennsieve.io/datasets/492
+  pennepi-collection:
+    canonical_name: PennEPI / Epilepsy.Science multimodal cases
+    provider: epilepsy_science
+    provider_dataset_id: collection
+    canonical_url: https://epilepsy.science/
+    doi: null
+    pinned_version: case-specific
+    license: CASE_SPECIFIC
+    intended_role: SUPPLEMENTAL_LARGE_SCALE_REAL_PATIENT_INGESTION_AND_MULTIMODAL_ROBUSTNESS
+    modality: multimodal iEEG/imaging/derivatives
+    expected_bids: null
+    expected_annotations: case-specific; compatibility must be audited per case
+    expected_coordinates: case-specific
+    source_publication: PennEPI / Epilepsy.Science
+    access_method: reusable Pennsieve case adapter; metadata-only demonstration for
+      three cases plus selective raw-iEEG acquisition for one compatible case
+    redistribution_allowed: null
+    commercial_use_allowed: null
+    requires_account: false
+    requires_dua: false
+    verified_at: 2026-07-25
+    completion_status: TESTED_LOCALLY
+    compatibility_class: NOT_COMPATIBLE
+    observed_latest_version: null
+    source_drift_note: null
+    protocol_pin_reason: Every PennEPI case is independently version-pinned in pennepi-cases.yaml.
+    primary_task_compatibility: CASE_SPECIFIC
+    supported_model_profiles: []
+    overlap_risk: CASE_SPECIFIC
+    requires_overlap_resolution: false
+    source_notes:
+    - Collection-level success is prohibited; each demonstrated case retains its own
+      DOI, version, license, asset manifest, and compatibility disposition.
+    verification_sources:
+    - https://epilepsy.science/

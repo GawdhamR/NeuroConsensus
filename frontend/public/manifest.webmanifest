@@ -1,0 +1,9 @@
+{
+  "name": "NeuroConsensus Research Platform",
+  "short_name": "NeuroConsensus",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "description": "Retrospective SEEG research platform. Not for clinical use."
+}

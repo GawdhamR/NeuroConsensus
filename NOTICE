@@ -1,0 +1,8 @@
+NeuroConsensus
+Copyright 2026 Gawdham Ramesh
+
+The underlying NeuroConsensus 1.1.3 checkpoint was licensed under Apache License 2.0. Its license and copyright notice are retained in LICENSES/Apache-2.0.txt.
+
+Changes for this GPL-3.0-only distribution include a reduced set of synthetic tests, removal of data and deployment material, removal of the subject mapping table, a guard against using incomplete overlap evidence, removal of a development signing default, updated package metadata and new documentation.
+
+The development authentication bypass is disabled by default in this edition.

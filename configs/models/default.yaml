@@ -1,0 +1,9 @@
+outer_validation: leave_one_patient_out
+inner_splits: 4
+elastic_net:
+  C: [0.05, 0.2, 1.0, 5.0]
+  l1_ratio: [0.0, 0.5, 1.0]
+calibration: [none, sigmoid, isotonic]
+bootstrap_members: 30
+abstention:
+  min_coverage: 0.5

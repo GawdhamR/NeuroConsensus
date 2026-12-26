@@ -1,0 +1,5 @@
+time: [line_length, rms, variance, kurtosis, skewness, hjorth_activity, hjorth_mobility, hjorth_complexity, zero_crossing_rate, peak_to_peak, envelope_mean, envelope_std, persistence]
+spectral: [delta_power, theta_power, alpha_power, beta_power, low_gamma_power, high_gamma_power, spectral_entropy, spectral_slope, broadband_power]
+temporal: [rate_of_increase, time_to_threshold, max_baseline_deviation, abnormal_duration, activation_order]
+geometry: [inter_electrode_distance, contact_adjacency]
+network_optional: [amplitude_envelope_correlation, phase_locking_value, node_strength, centrality]

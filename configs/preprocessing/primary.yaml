@@ -1,0 +1,17 @@
+name: primary-100hz-v1
+line_frequency_hz: 60
+highpass_hz: 1
+lowpass_hz: 100
+reference: bipolar
+baseline_start_s: -60
+baseline_end_s: -10
+onset_start_s: 0
+onset_end_s: 1
+spread_start_s: 1
+spread_end_s: 10
+artifact_rms_mad: 8
+min_valid_baseline_windows: 20
+high_gamma:
+  low_hz: 65
+  high_hz: 100
+  min_sampling_hz: 256
